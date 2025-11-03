@@ -1,0 +1,32 @@
+{# app/templates/index.html #}
+{% extends "base.html" %}
+{% block content %}
+    <h1>🗒️ Οι εργασίες μου</h1>
+
+    <nav class="tabs">
+        <a href="/?status=all" class="tab {{ 'active' if status == 'all' else ''}}">Όλες ({{ counts.all }})</a>
+        <a href="/?status=pending" class="tab {{ 'active' if status == 'pending' else ''}}">Εκκρεμείς ({{ counts.pending }})</a>
+        <a href="/?status=done" class="tab {{ 'active' if status == 'done' else ''}}">Ολοκληρωμένες ({{ counts.done }})</a>
+    </nav>
+
+    {% if error %}
+        <div class="alert alert-error">{{ error }}</div>
+    {% endif %}
+
+    <form action="/tasks" method="post" style="margin: 1rem 0; display: grid; gap: .5rem; max-width: 520px;">
+        <input type="hidden" name="status" value="{{ status }}"/>
+        <input name="title" placeholder="Τίτλος εργασίας" required/>
+        <input name="description" placeholder="Περιγραφή (προαιρετικά)" />
+        <button>Add</button>
+    </form>
+
+    <ul style="display: grid; gap: .5rem; padding-left: 1rem;">
+        {% for t in tasks %}
+            {# Κάθε task απόδιδεται με το partial "task_row.html" #}
+            {% include "partials/task_row.html" %} 
+        {% else %}
+            <li>Δεν υπάρχουν εργασίες ακόμα.</li> 
+        {% endfor %}   
+    </ul>
+
+{% endblock %}

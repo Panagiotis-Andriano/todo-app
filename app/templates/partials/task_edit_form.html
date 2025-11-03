@@ -1,0 +1,40 @@
+<li id="task-{{ t.id }}">
+    <form
+        hx-post="/tasks/{{ t.id }}/update"
+        hx-target="#task-{{ t.id }}"
+        hx-swap="outerHTML"
+        style="display: grid; gap: .5rem; max-width: 520px;"
+    >
+        <input
+            name="title"
+            value="{{ t.title }}"
+            required
+            placeholder="Τίτλος εργασίας"
+            {% if error %}aria-invalid="true"{% endif %}
+        />
+
+        <input
+            name="description"
+            value="{{ t.description or '' }}"
+            placeholder="Περιγραφή (προαιρετικά)" 
+        />
+
+        {% if error %}
+            <div class="error-inline">{{ error }}</div>
+        {% endif %}
+
+        <div style="display:flex; gap:.5rem;">
+            <button type="submit">Αποθήκευση</button>
+
+            <button 
+                type="button"
+                class="secondary"
+                hx-get="/tasks/{{ t.id }}/row"
+                hx-target="#task-{{ t.id}}"
+                hx-swap="outerHTML"
+            >
+                Άκυρο
+            </button>
+        </div>
+    </form>
+</li>

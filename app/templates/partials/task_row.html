@@ -1,0 +1,38 @@
+<li id="task-{{ t.id}}">
+    <div class="row-left">
+        <span class="{{ 'done' if t.is_done else '' }}">
+            <strong>{{ t.title}}</strong>
+            {% if t.description %}<span> - {{ t.description }}</span> {% endif %}
+        </span>
+
+        <span class="meta">
+            • δημιουργήθηκε: {{ t.created_at.strftime("%d/%m/%Y %H:%M") }}
+        </span>
+    </div>
+
+    <div class="row-actions">
+        <!--Toggle complete--> 
+        <form action="/tasks/{{ t.id }}/toggle" method="post" style="display: inline;">
+            <button type="submit" class="secondary">
+                {{'Αναίρεση' if t.is_done else 'Ολοκλήρωση'}}
+            </button>
+        </form>
+
+        <!--Edit-->
+        <button 
+            class="secondary"
+            hx-get="/tasks/{{ t.id }}/edit"
+            hx-target="#task-{{ t.id }}"
+            hx-swap="outerHTML"
+        >
+            Επεξεργασία
+        </button>
+
+        <!--Delete-->
+        <form action="/tasks/{{ t.id }}/delete" method="post" style="display: inline;">
+            <button type="submit" class="danger" onclick="return confirm('Να διαγραφεί σίγουρα;');">
+                Διαγραφή
+            </button>
+        </form>
+    </div> 
+</li>
