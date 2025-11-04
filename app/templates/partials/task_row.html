@@ -8,6 +8,16 @@
         <span class="meta">
             • δημιουργήθηκε: {{ t.created_at.strftime("%d/%m/%Y %H:%M") }}
         </span>
+
+        {% if t.due_date %}
+            <span class="badge {{ 'overdue' if (not t.is_done and t.due_date < (now.date())) else '' }}">
+                προθεσμία: {{ t.due_date.strftime("%d/%m/%Y") }}
+            </span>
+        {% endif %}
+
+        <span class="badge {{ 'prio-high' if t.priority == 3 else ('prio-low' if t.priority == 1 else 'prio-med') }}">
+            {{ 'Υψηλή' if t.priority == 3 else ('Χαμηλή' if t.priority == 1 else 'Μεσαία') }}
+        </span>
     </div>
 
     <div class="row-actions">

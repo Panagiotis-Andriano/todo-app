@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import datetime, date
 from typing import Optional
 from sqlmodel import SQLModel, Field
 
@@ -12,3 +12,7 @@ class Task(SQLModel, table=True):
     is_done: bool = Field(default=False)
 
     created_at: datetime = Field(default_factory=datetime.utcnow)
+
+    due_date: Optional[date] = None
+
+    priority: int = Field(default=2, ge=1, le=3, description="1=Low, 2=Medium, 3=High")

@@ -19,6 +19,18 @@
             placeholder="Περιγραφή (προαιρετικά)" 
         />
 
+        <input 
+            type="date"
+            name="due_date"
+            value="{{ t.due_date.isoformat() if t.due_date else '' }}"
+        />
+
+        <select name="priority">
+            <option value="3" {{ 'selected' if t.priority == 3 else '' }}>Προτεραιότητα: Υψηλή</option>
+            <option value="2" {{ 'selected' if t.priority == 2 else '' }}>Προτεραιότητα: Μεσαία</option>
+            <option value="1" {{ 'selected' if t.priority == 1 else '' }}>Προτεραιότητα: Χαμηλή</option>
+        </select>
+
         {% if error %}
             <div class="error-inline">{{ error }}</div>
         {% endif %}

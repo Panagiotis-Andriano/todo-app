@@ -3,11 +3,30 @@
 {% block content %}
     <h1>🗒️ Οι εργασίες μου</h1>
 
+    <div style="margin-bottom: 1rem;">
+        <a href="/export?status={{ status }}&due={{ due }}&q={{ q or '' }}" class="button-export">Export CSV</a>
+    </div>
+
     <nav class="tabs">
-        <a href="/?status=all" class="tab {{ 'active' if status == 'all' else ''}}">Όλες ({{ counts.all }})</a>
-        <a href="/?status=pending" class="tab {{ 'active' if status == 'pending' else ''}}">Εκκρεμείς ({{ counts.pending }})</a>
-        <a href="/?status=done" class="tab {{ 'active' if status == 'done' else ''}}">Ολοκληρωμένες ({{ counts.done }})</a>
+        <a href="/?status=all&due={{ due }}&q={{ q or '' }}" class="tab {{ 'active' if status == 'all' else ''}}">Όλες ({{ counts.all }})</a>
+        <a href="/?status=pending&due={{ due }}&q={{ q or ''}}" class="tab {{ 'active' if status == 'pending' else ''}}">Εκκρεμείς ({{ counts.pending }})</a>
+        <a href="/?status=done&due={{ due }}&q={{ q or ''}}" class="tab {{ 'active' if status == 'done' else ''}}">Ολοκληρωμένες ({{ counts.done }})</a>
     </nav>
+
+    <nav class="chips">
+        <a href="/?status={{ status }}&due=all&q={{ q or ''}}" class="chip {{ 'active' if due == 'all' else '' }}">Όλες οι προθεσμίες</a>
+        <a href="/?status={{ status }}&due=today&q={{ q or ''}}" class="chip {{ 'active' if due == 'today' else '' }}">Σήμερα ({{ due_counts.today }})</a>
+        <a href="/?status={{ status }}&due=week&q={{ q or ''}}" class="chip {{ 'active' if due == 'week' else '' }}">Αυτή την εβδομάδα ({{ due_counts.week }})</a>
+        <a href="/?status={{ status }}&due=overdue&q={{ q or ''}}" class="chip {{ 'active' if due == 'overdue' else '' }}">Εκπρόθεσμα ({{ due_counts.overdue }})</a>
+        <a href="/?status={{ status }}&due=none&q={{ q or ''}}" class="chip {{ 'active' if due == 'none' else '' }}">Χωρίς προθεσμία ({{ due_counts.none }})</a>
+    </nav>
+
+    <form action="/" method="get" class="searchbar">
+        <input type="hidden" name="status" value="{{ status }}"/>
+        <input type="hidden" name="due" value="{{ due }}"/>
+        <input name="q" placeholder="Αναζήτηση τίτλου ή περιγραφής..." value="{{ q or '' }}"/>
+        <button>Search</button>
+    </form>
 
     {% if error %}
         <div class="alert alert-error">{{ error }}</div>
@@ -15,8 +34,16 @@
 
     <form action="/tasks" method="post" style="margin: 1rem 0; display: grid; gap: .5rem; max-width: 520px;">
         <input type="hidden" name="status" value="{{ status }}"/>
+        <input type="hidden" name="due" value="{{ due }}"/>
+        <input type="hidden" name="q" value="{{ q or ''}}"/>
         <input name="title" placeholder="Τίτλος εργασίας" required/>
         <input name="description" placeholder="Περιγραφή (προαιρετικά)" />
+        <input type="date" name="due_date" />
+        <select name="priority">
+            <option value="3">Προτεραιότητα: Υψηλή</option>
+            <option value="2"selected>Προτεραιότητα: Μεσαία</option>
+            <option value="1">Προτεραιότητα: Χαμηλή</option>
+        </select>
         <button>Add</button>
     </form>
 
